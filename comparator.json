@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectraSurface.top_order_collapse",
+    "SpectraSurface.depth_r_singleton",
+    "SpectraSurface.depth_r_succ_empty",
+    "SpectraSurface.counterexample_31_102",
+    "SpectraSurface.quarter_uniform_cutoff",
+    "SpectraSurface.quarter_witness",
+    "Audit.uniform",
+    "Audit.witness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

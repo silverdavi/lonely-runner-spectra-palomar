@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Loneliness spectra above a fixed speed set: top-order collapse and sharp uniform cutoffs 1/4 and 1/8"
+  description: >
+    Unconditional Lean 4 (v4.36.0) + Mathlib formalization of the Cantor-Bendixson derived-set
+    hierarchy and exact core-uniform accumulation thresholds for relative loneliness spectra
+    S_r(B) = scores B r above an arbitrary fixed finite nonempty set B of positive integer speeds,
+    using only `[propext, Classical.choice, Quot.sound]`, zero sorry, and zero native_decide.
+    Specifically: (1) SpectraSurface.top_order_collapse, depth_r_singleton, and depth_r_succ_empty
+    prove that for every nonempty positive integer base B and every r >= 1, D^(r-1)(S_r(B)) = S_1(B),
+    D^r(S_r(B)) = {L(B)}, and D^(r+1)(S_r(B)) = empty; (2) SpectraSurface.counterexample_31_102
+    proves that naive descent fails one step lower at every depth, exhibiting
+    31/102 in D^(n+1)(S_(n+3)({2, 7, 8, 12})) \ S_2({2, 7, 8, 12}) for all n >= 0;
+    (3) SpectraSurface.quarter_uniform_cutoff and quarter_witness prove that core-uniform collapse
+    D^(r-2)(S_r(B)) cap (-infty, z] = S_2(B) cap (-infty, z] for r >= 3 holds if and only if
+    z <= 1/4, with explicit base witnesses arbitrarily close to (1/4)+ persisting across all r >= 3;
+    and (4) Audit.uniform and Audit.witness prove that core-uniform collapse
+    D^(r-3)(S_r(B)) cap (-infty, z] = S_3(B) cap (-infty, z] for r >= 4 holds if and only if
+    z <= 1/8, via flat-zone integer-programming geometry and explicit base witnesses arbitrarily
+    close to (1/8)+ persisting across all r >= 4. Scope note: Giri and Kravitz's unrestricted
+    global accumulation question D(S(s)) =? S(s-1) (where all speeds vary) remains open for s >= 4
+    and is not claimed here.
+  authors:
+    - name: "David H. Silver"
+      orcid: "0000-0002-3071-304X"
+  responsible_maintainers:
+    - "David H. Silver"
+  license: "MIT"
+
+sources:
+  - title: "Loneliness Spectra Above a Fixed Speed Set and Sharp Uniform Cutoffs; Cosimple Zonotopes Without Strong Lonely Runner Subzonotopes; Deformation Rigidity of Equivariant Torus Coverings"
+    authors: ["David H. Silver"]
+    id: "https://doi.org/10.5281/zenodo.25771794"
+    type: "preprint"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Release v5.0.0 under series DOI https://doi.org/10.5281/zenodo.25305946; Paper 1 supplies the complete mathematical proofs formalized in this package."
+  - title: "The structure of the loneliness spectrum"
+    authors: ["Roshan Giri", "Noah Kravitz"]
+    id: "https://arxiv.org/abs/2304.01462"
+    type: "article"
+    location: "Math. Proc. Cambridge Philos. Soc. 180 (2026), 1-18"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational work on global loneliness spectra and iterated accumulation points (following Kravitz, Israel J. Math. 2021, and alongside Fan-Sun arXiv:2306.10417 and Jain-Kravitz arXiv:2411.12684)."
+  - title: "The two-runner loneliness spectrum"
+    authors: ["Tanupat Trakulthongchai"]
+    id: "https://arxiv.org/abs/2611.38398"
+    type: "preprint"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Complete characterization of the global two-runner loneliness spectrum."
+  - title: "Maximum loneliness with one variable speed"
+    authors: ["Vico Bonfioli"]
+    id: "https://doi.org/10.5281/zenodo.25723084"
+    type: "preprint"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "One-variable fixed-base maximum loneliness formula (corresponding to the r = 1 base layer S_1(B))."
+
+related_formalizations:
+  - id: "https://github.com/silverdavi/lonely-runner"
+    relationship: "adapts"
+    note: "Standalone Lean 4.36.0 module-system packaging of the FixedCore loneliness-spectra proof suite from silverdavi/lonely-runner v5.0.0 (doi:10.5281/zenodo.25771794)."
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11J13"
+    - "11B75"
+    - "54A20"
+
+status:
+  scope: >
+    Challenge.lean (83 lines, importing Mathlib only) declares 8 unconditional target theorems
+    stated purely over Finset Nat and Mathlib's derivedSet. Solution.lean and all 90 supporting modules in Spectra/ and SpectraQuarter/ start with `module`, have at most 350 lines
+    per file, and compile with zero sorry, zero native_decide, and only
+    `[propext, Classical.choice, Quot.sound]`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "SpectraSurface.top_order_collapse"
+      file: "Spectra/Surface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SpectraSurface.depth_r_singleton"
+      file: "Spectra/Surface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SpectraSurface.depth_r_succ_empty"
+      file: "Spectra/Surface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SpectraSurface.counterexample_31_102"
+      file: "Spectra/Surface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SpectraSurface.quarter_uniform_cutoff"
+      file: "Spectra/Surface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SpectraSurface.quarter_witness"
+      file: "Spectra/Surface.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Audit.uniform"
+      file: "Spectra/Specification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Audit.witness"
+      file: "Spectra/Specification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed multi-agent CLI orchestration"
+      tool_setup: "Lean 4.36.0 + Mathlib (fc4f59e5)"
+  notes: >
+    Proofs and Lean 4 formalizations were developed in a human-directed, agent-assisted workflow and
+    checked mechanically for Challenge/Solution statement parity, zero sorry, zero native_decide,
+    and standard-axiom purity.
+
+review:
+  status: "unreviewed"
+  notes: >
+    No independent human peer review has been completed yet. Statement parity and standard-axiom
+    purity are checked mechanically against Challenge.lean via Comparator and Palomar preflight.
